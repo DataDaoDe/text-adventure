@@ -1,0 +1,126 @@
+[gd_scene load_steps=13 format=3 uid="uid://bgrn5fl57jm8g"]
+
+[ext_resource type="Script" uid="uid://dscouvtfb6iap" path="res://input/line_edit.gd" id="1_80nbo"]
+[ext_resource type="FontVariation" uid="uid://csexyqtfvhr50" path="res://assets/Fonts/plex_mono.tres" id="1_e2o6t"]
+[ext_resource type="Script" uid="uid://be63kg828nk6p" path="res://game.gd" id="1_feb5d"]
+[ext_resource type="Script" uid="uid://2vvwfl4ijywo" path="res://player.gd" id="2_eow3j"]
+[ext_resource type="PackedScene" uid="uid://nnx80l0bst1i" path="res://rooms/room.tscn" id="3_7jktm"]
+[ext_resource type="Script" uid="uid://dy7r8c2gtw107" path="res://rooms/room_manager.gd" id="3_ryrav"]
+[ext_resource type="Script" uid="uid://cxcyk7r0e52vv" path="res://command_processor.gd" id="4_fc0e3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mwb40"]
+bg_color = Color(0.0784314, 0.0784314, 0.0784314, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_80nbo"]
+bg_color = Color(0.215902, 0.215902, 0.215902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e2o6t"]
+bg_color = Color(0.286275, 0.286275, 0.286275, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e2o6t"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mwb40"]
+
+[node name="Game" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_feb5d")
+max_lines_remembered = 3
+
+[node name="Player" type="Node" parent="."]
+script = ExtResource("2_eow3j")
+
+[node name="CommandProcessor" type="Node" parent="."]
+script = ExtResource("4_fc0e3")
+
+[node name="RoomManager" type="Node" parent="."]
+script = ExtResource("3_ryrav")
+
+[node name="Foyer" parent="RoomManager" instance=ExtResource("3_7jktm")]
+offset_left = 22.0
+offset_top = -241.0
+offset_right = 272.0
+offset_bottom = -141.0
+room_name = "Foyer"
+
+[node name="DoctorsStudy" parent="RoomManager" instance=ExtResource("3_7jktm")]
+offset_left = 331.0
+offset_top = -242.0
+offset_right = 581.0
+offset_bottom = -142.0
+room_name = "Doctors Study"
+
+[node name="LivingRoom" parent="RoomManager" instance=ExtResource("3_7jktm")]
+offset_left = 642.0
+offset_top = -241.0
+offset_right = 892.0
+offset_bottom = -141.0
+room_name = "Living Room"
+room_description = "A place to socialize with guests."
+
+[node name="Background" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mwb40")
+
+[node name="MarginContainer" type="MarginContainer" parent="Background"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Rows" type="VBoxContainer" parent="Background/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="GameInfo" type="PanelContainer" parent="Background/MarginContainer/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_80nbo")
+
+[node name="Scroll" type="ScrollContainer" parent="Background/MarginContainer/Rows/GameInfo"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="HistoryRows" type="VBoxContainer" parent="Background/MarginContainer/Rows/GameInfo/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="InputArea" type="PanelContainer" parent="Background/MarginContainer/Rows"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_e2o6t")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/MarginContainer/Rows/InputArea"]
+layout_mode = 2
+
+[node name="Caret" type="Label" parent="Background/MarginContainer/Rows/InputArea/HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_e2o6t")
+theme_override_font_sizes/font_size = 28
+text = "> "
+
+[node name="LineEdit" type="LineEdit" parent="Background/MarginContainer/Rows/InputArea/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_e2o6t")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/focus = SubResource("StyleBoxEmpty_e2o6t")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_mwb40")
+max_length = 60
+keep_editing_on_text_submit = true
+script = ExtResource("1_80nbo")
+
+[connection signal="text_submitted" from="Background/MarginContainer/Rows/InputArea/HBoxContainer/LineEdit" to="." method="_on_line_edit_text_submitted"]
+[connection signal="text_submitted" from="Background/MarginContainer/Rows/InputArea/HBoxContainer/LineEdit" to="Background/MarginContainer/Rows/InputArea/HBoxContainer/LineEdit" method="_on_text_submitted"]

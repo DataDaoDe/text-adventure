@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bw6a1pc35dart"]
+
+[ext_resource type="FontVariation" uid="uid://csexyqtfvhr50" path="res://assets/Fonts/plex_mono.tres" id="1_k8jdn"]
+
+[node name="InputHistory" type="Label"]
+theme_override_colors/font_color = Color(0.838897, 0.838897, 0.838897, 1)
+theme_override_fonts/font = ExtResource("1_k8jdn")
+theme_override_font_sizes/font_size = 24
+text = "> This is what the user typed"

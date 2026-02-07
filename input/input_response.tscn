@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://du7lb7qp71im5"]
+
+[ext_resource type="Script" uid="uid://57bdudsrxi4i" path="res://input/input_response.gd" id="1_6q7cv"]
+[ext_resource type="FontVariation" uid="uid://csexyqtfvhr50" path="res://assets/Fonts/plex_mono.tres" id="1_8bgyy"]
+
+[node name="InputResponse" type="VBoxContainer"]
+script = ExtResource("1_6q7cv")
+
+[node name="InputHistory" type="Label" parent="."]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.838897, 0.838897, 0.838897, 1)
+theme_override_fonts/font = ExtResource("1_8bgyy")
+theme_override_font_sizes/font_size = 24
+text = "> This is what the user typed"
+
+[node name="Response" type="Label" parent="."]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_8bgyy")
+theme_override_font_sizes/font_size = 28
+text = "This is what the game will give back"

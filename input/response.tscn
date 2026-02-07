@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://ctl5l3mw4wjws"]
+
+[ext_resource type="FontVariation" uid="uid://csexyqtfvhr50" path="res://assets/Fonts/plex_mono.tres" id="1_t3cpt"]
+
+[node name="Response" type="Label"]
+offset_right = 604.0
+offset_bottom = 37.0
+theme_override_fonts/font = ExtResource("1_t3cpt")
+theme_override_font_sizes/font_size = 28
+text = "This is what the game will give back"
+autowrap_mode = 2
